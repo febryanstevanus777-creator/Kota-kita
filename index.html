@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -416,7 +415,7 @@ const LOOKS={
  'Rizky':{hair:'short',hc:'#1b1b1b',shirt:'#264653',pants:'#a7a7a7',skin:SKIN[2]},
  'Om Darto':{hair:'short',hc:'#a3a3ab',shirt:'#3d2b1f',pants:'#5a5a5a',skin:SKIN[3]}};
 const PLAYER_LOOK={hair:'cap',hc:'#1b1b22',cap:'#e63946',shirt:'#ffc233',pants:'#2b3a55',skin:SKIN[1],eye:'#7a3b1b'};
-function playerLook(){const L=S.look,O=S.outfit,hij=O.hijab;return{hair:hij?'hijab':L.hair,hc:hij||L.hc,skin:L.skin,shirt:O.shirt,pants:O.pants,skirt:O.skirt?1:0,batik:O.batik?1:0,capOn:!hij&&!!O.cap&&O.cos!=='penyihir'&&O.cos!=='ninja',cos:O.cos||null,acc:O.acc||null,glasses:O.glasses?1:0,ear:O.ear||null,watch:O.watch||null,cap:O.cap,eye:L.g==='wanita'?'#6b3a7a':'#7a3b1b'}}
+function playerLook(){const L=S.look,O=S.outfit,hij=O.hijab;return{hair:hij?'hijab':L.hair,hc:hij||L.hc,skin:L.skin,shirt:O.shirt,pants:O.pants,skirt:O.skirt?1:0,batik:O.batik?1:0,capOn:!hij&&!!O.cap&&!['penyihir','ninja','hokage','samurai','bajak'].includes(O.cos)&&O.acc!=='jerami',cos:O.cos||null,cc:O.cc||null,acc:O.acc||null,glasses:O.glasses?1:0,ear:O.ear||null,watch:O.watch||null,cap:O.cap,eye:L.g==='wanita'?'#6b3a7a':'#7a3b1b'}}
 const NPCDEF=[['Pak Budi','kantor'],['Bu Ani','pasar'],['Mbak Rina','kantor'],['Mas Joko','pasar'],['Bu Dewi','sekolah'],['Andi','kantor'],['Pak RT Harun','none'],['Suster Siti','klinik'],['Agus','kantor'],['Putri','sekolah'],['Bayu','none'],['Mbak Wati','warung'],['Rizky','kantor'],['Om Darto','warkop']];
 const EXTRA=['Mas Dimas','Mbak Laras','Pak Slamet','Ucok','Mbak Yuni','Kang Asep','Bu Ratna','Fajar','Nanda','Pak Made'];
 const JOBLINE={kantor:'Aku kerja di PT Maju Jaya. Kantornya buka jam 8 pagi sampai 5 sore, kamu bisa ikut kerja di sana.',pasar:'Sayur di Pasar Pagi masih segar. Masak sendiri lebih hemat daripada jajan terus!',sekolah:'Ikut kursus komputer di Balai Kursus, gaji kantormu bisa naik 30%, lho.',klinik:'Jaga energimu. Kalau sampai pingsan, kamu harus dibawa ke klinik.',warung:'Mampir ke Warung Bu Sri ya, nasi gorengnya paling laris.',warkop:'Kopi tubruk Mang Ujang bikin melek seharian!',none:'Ada tanah dijual di kota ini. Kalau punya modal, bangun usaha saja. Hasilnya masuk tiap pagi.'};
@@ -1798,7 +1797,7 @@ function drawMirror(){const c=$('#mirC'),g=c.getContext('2d'),W=c.width,H=c.heig
 function renderMirror(){const tabs=$('#mirTabs');tabs.innerHTML='';for(const k of MIR.cats){const b=document.createElement('button');b.className='chip'+(k===MIR.cat?' on':'');b.textContent=CATN[k];b.onclick=()=>{MIR.cat=k;const L=FASH.filter(f=>f.c===k&&(!MIR.ward||S.owned.includes(f.n)));MIR.sel=L[0]||null;sfxTick();renderMirror()};tabs.append(b)}
  const list=$('#mirList');list.innerHTML='';const L=FASH.filter(f=>f.c===MIR.cat&&(!MIR.ward||S.owned.includes(f.n)));
  if(!L.length){const p=document.createElement('p');p.textContent='Belum punya barang di kategori ini. Beli dulu di Mal Fashion.';list.append(p)}
- for(const f of L){const b=document.createElement('button');b.className='mitem'+(f===MIR.sel?' on':'');const sw=document.createElement('i');const col=f.set.shirt||f.set.pants||f.set.cap||f.set.hijab||'#ffffff';sw.style.background=col;if(f.set.batik)sw.style.backgroundImage='repeating-linear-gradient(45deg,#6b3a1a 0 3px,transparent 3px 7px)';
+ for(const f of L){const b=document.createElement('button');b.className='mitem'+(f===MIR.sel?' on':'');const sw=document.createElement('i');const col=f.sw||f.set.shirt||f.set.pants||f.set.cap||f.set.hijab||'#ffffff';sw.style.background=col;if(f.set.batik)sw.style.backgroundImage='repeating-linear-gradient(45deg,#6b3a1a 0 3px,transparent 3px 7px)';
   const t=document.createElement('b');t.textContent=f.n;const s=document.createElement('span');const own=S.owned.includes(f.n);s.textContent=own?'Sudah punya':rp(f.p);b.append(sw,t,s);b.onclick=()=>{MIR.sel=f;sfxTick();renderMirror()};list.append(b)}
  const f=MIR.sel,ok=$('#mirOk');$('#mirView').textContent=VIEWS[MIR.view][1];
  if(!f){$('#mirName').textContent='';$('#mirPrice').textContent='';ok.disabled=true;ok.textContent='Pakai'}
@@ -2010,7 +2009,7 @@ function cosBody(g,o,view,tx,ty,tw,cx,bob,sit){const side=view==='side',back=vie
  if(c==='idol'){if(front){poly(g,[cx-14,ty+1,cx-2,ty+10,cx,ty+6,cx+2,ty+10,cx+14,ty+1,cx+9,ty-1,cx,ty+4,cx-9,ty-1],W);g.fillStyle=W;g.beginPath();g.moveTo(cx,ty+11);g.lineTo(cx-8,ty+6);g.lineTo(cx-8,ty+16);g.closePath();g.moveTo(cx,ty+11);g.lineTo(cx+8,ty+6);g.lineTo(cx+8,ty+16);g.closePath();g.fill();g.stroke();E(g,cx,ty+11,2.4,2.4,'#ffc233');E(g,cx,ty+19,1.6,1.6,'#ffc233')}
   else if(back)RR(g,tx+4,ty,tw-8,11,4,W);else poly(g,[tx+6,ty+1,tx+tw-4,ty+1,tx+tw-8,ty+8],W);
   RR(g,tx+1,ty+22,tw-2,5,2.5,W);if(o.skirt&&!sit){const b=118+bob;g.save();g.strokeStyle='rgba(27,36,51,.35)';g.lineWidth=1.5;for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(cx+i*6,99+bob);g.lineTo(cx+i*8,b);g.stroke()}g.restore();RR(g,cx-(side?18:21),b-4,side?34:42,4,2,o.shirt)}}
- else if(c==='seragam'){const N='#2b3a55';if(front){poly(g,[cx-16,ty,cx,ty+13,cx+16,ty,cx+11,ty-1,cx,ty+7,cx-11,ty-1],N);poly(g,[cx-5,ty+11,cx+5,ty+11,cx,ty+20],'#e63946')}else if(back)RR(g,tx+3,ty,tw-6,12,3,N);else poly(g,[tx+4,ty,tx+tw-2,ty,tx+tw-6,ty+9],N);
+ else if(c==='seragam'){const N=o.cc||'#2b3a55';if(front){poly(g,[cx-16,ty,cx,ty+13,cx+16,ty,cx+11,ty-1,cx,ty+7,cx-11,ty-1],N);poly(g,[cx-5,ty+11,cx+5,ty+11,cx,ty+20],'#e63946')}else if(back)RR(g,tx+3,ty,tw-6,12,3,N);else poly(g,[tx+4,ty,tx+tw-2,ty,tx+tw-6,ty+9],N);
   if(o.skirt&&!sit){g.save();g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1.5;for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(cx+i*6,99+bob);g.lineTo(cx+i*8,117+bob);g.stroke()}g.restore()}}
  else if(c==='yukata'||c==='penyihir'){if(!sit)poly(g,side?[cx-14,96+bob,cx+10,96+bob,cx+12,128,cx-16,128]:[cx-18,96+bob,cx+18,96+bob,cx+20,128,cx-20,128],o.shirt);
   RR(g,tx,ty,tw,28,10,o.shirt);
@@ -2033,6 +2032,108 @@ FASH.push(
  {c:'jepang',n:'Yukata merah',p:300000,set:{cos:'yukata',shirt:'#e76f51',pants:'#e76f51',skirt:1,batik:0}},{c:'jepang',n:'Baju ninja',p:280000,set:{cos:'ninja',shirt:'#22223b',pants:'#22223b',skirt:0,batik:0}},
  {c:'jepang',n:'Jubah penyihir',p:320000,set:{cos:'penyihir',shirt:'#5e3a8c',pants:'#5e3a8c',skirt:1,batik:0}},
  {c:'aks',n:'Bando kuping kucing',p:90000,set:{acc:'kucing'}},{c:'aks',n:'Pita besar',p:70000,set:{acc:'pita'}},{c:'aks',n:'Tanpa aksesori',p:0,set:{acc:null}});
+
+/* ================= UPDATE v23: 30 KOSTUM & AKSESORI BARU DI TOKO JEPANG ================= */
+const NEWCOS=['shinobi','shinobim','akatsuki','hokage','gi','bajak','maid','miko','samurai','mahou','gakuran','pahlawan'];
+function strawHat(g,cx,hy,band){E(g,cx,hy-17,42,9,'#e8c872');RR(g,cx-20,hy-38,40,22,12,'#f1d98a');RR(g,cx-21,hy-27,42,6,2,band||'#e63946')}
+function bow2(g,x,y,col){g.fillStyle=col;g.beginPath();g.moveTo(x,y);g.lineTo(x-11,y-8);g.lineTo(x-10,y+8);g.closePath();g.moveTo(x,y);g.lineTo(x+11,y-8);g.lineTo(x+10,y+8);g.closePath();g.fill();g.stroke();E(g,x,y,3.5,3.5,col)}
+const _cosBody=cosBody,_cosHead=cosHead;
+cosBody=function(g,o,view,tx,ty,tw,cx,bob,sit){
+ const c=o.cos;if(!NEWCOS.includes(c))return _cosBody(g,o,view,tx,ty,tw,cx,bob,sit);
+ const side=view==='side',back=view==='back',front=!side&&!back,W='#ffffff',cc=o.cc||'#ffc233',dk=shade(o.shirt,-0.35),skin=o.skin||'#f1c27d';
+ const flare=col=>{if(!sit)poly(g,side?[cx-14,96+bob,cx+10,96+bob,cx+12,128,cx-16,128]:[cx-18,96+bob,cx+18,96+bob,cx+20,128,cx-20,128],col)};
+ if(c==='shinobi'||c==='shinobim'){
+  RR(g,tx,ty,tw,28,10,o.shirt);
+  if(front){poly(g,[cx-13,ty,cx,ty+9,cx+13,ty,cx+9,ty-2,cx,ty+4,cx-9,ty-2],dk);g.save();g.strokeStyle=dk;g.lineWidth=2.2;g.beginPath();g.moveTo(cx,ty+8);g.lineTo(cx,ty+27);g.stroke();g.restore();RR(g,tx+1,ty+3,5,22,2,dk);RR(g,tx+tw-6,ty+3,5,22,2,dk)}
+  else if(back){RR(g,tx+3,ty,tw-6,11,4,dk);E(g,cx,ty+14,6,6,cc)}else RR(g,tx+3,ty+1,tw-8,8,3,dk);
+  RR(g,tx-1,ty+23,tw+2,5,2,'#4a4e69');if(!back)RR(g,tx+tw-9,ty+22,9,8,2,'#c9b79c')}
+ else if(c==='akatsuki'){
+  flare('#14141c');RR(g,tx-3,ty-1,tw+6,32,9,'#14141c');
+  if(front){poly(g,[cx-16,ty-3,cx-3,ty+22,cx-3,ty-1],'#2a2a38');poly(g,[cx+16,ty-3,cx+3,ty+22,cx+3,ty-1],'#2a2a38');g.save();g.strokeStyle=cc;g.lineWidth=1.5;g.beginPath();g.moveTo(cx,ty+4);g.lineTo(cx,ty+28);g.stroke();g.restore()}
+  for(const [x,y] of [[tx+6,ty+10],[tx+tw-7,ty+17],[cx,ty+25]]){E(g,x,y,5.5,3.6,cc);E(g,x+4,y-2,3,2.4,'#ffffff')}
+  if(!sit&&!side){E(g,cx-10,112+bob,5,3.4,cc);E(g,cx+11,121+bob,5,3.4,cc)}}
+ else if(c==='hokage'){
+  flare(W);RR(g,tx-2,ty-1,tw+4,32,9,W);
+  if(!sit){const b=side?[cx-16,124,cx+12,124,cx+12,128,cx-16,128]:[cx-19,123,cx+19,123,cx+20,128,cx-20,128];poly(g,b,cc);for(let i=-3;i<=3;i++){poly(g,[cx+i*5-2,123,cx+i*5+2,123,cx+i*5,117],cc)}}
+  RR(g,tx+3,ty+9,tw-6,6,2,cc);if(front){poly(g,[cx-12,ty-1,cx,ty+8,cx+12,ty-1],'#e9e9ee')}}
+ else if(c==='gi'){
+  RR(g,tx,ty,tw,28,10,o.shirt);if(front){poly(g,[cx-9,ty,cx,ty+11,cx+9,ty],cc)}else if(back)E(g,cx,ty+9,8,8,W);
+  RR(g,tx-1,ty+19,tw+2,6,2,cc);if(!back)poly(g,[cx+4,ty+24,cx+10,ty+34,cx+4,ty+33],cc)}
+ else if(c==='bajak'){
+  RR(g,tx,ty,tw,28,10,o.shirt);if(front){poly(g,[cx-7,ty,cx,ty+17,cx+7,ty],skin);g.save();g.strokeStyle='rgba(27,36,51,.5)';g.lineWidth=1.2;g.beginPath();g.moveTo(cx-3,ty+7);g.lineTo(cx-1,ty+13);g.stroke();g.restore();E(g,cx-5,ty+14,1.4,1.4,cc);E(g,cx+5,ty+14,1.4,1.4,cc)}
+  RR(g,tx-1,ty+21,tw+2,6,2,cc)}
+ else if(c==='maid'){
+  RR(g,tx,ty,tw,28,10,o.shirt);
+  if(front){RR(g,cx-10,ty+4,20,24,6,W);RR(g,cx-12,ty-1,6,10,3,W);RR(g,cx+6,ty-1,6,10,3,W);bow2(g,cx,ty+4,'#ff6b9d')}else if(back){RR(g,tx+6,ty+2,tw-12,8,3,W);bow2(g,cx,ty+18,W)}else RR(g,tx+6,ty+3,tw-12,24,5,W);
+  if(o.skirt&&!sit){RR(g,cx-(side?14:17),101+bob,side?24:34,15,3,W);const b=118+bob;RR(g,cx-(side?18:21),b-4,side?34:42,5,2,W)}}
+ else if(c==='miko'){
+  flare(cc||'#e63946');RR(g,tx,ty,tw,28,10,o.shirt);
+  if(front){poly(g,[cx-14,ty,cx,ty+13,cx+14,ty,cx+10,ty-1,cx,ty+7,cx-10,ty-1],'#e63946');poly(g,[cx-5,ty+11,cx+5,ty+11,cx,ty+17],W)}else if(back)RR(g,tx+4,ty,tw-8,10,4,'#e63946');
+  RR(g,tx-1,ty+19,tw+2,8,2,'#e63946');RR(g,tx-3,ty+2,5,20,3,W)}
+ else if(c==='samurai'){
+  RR(g,tx,ty,tw,28,10,o.shirt);
+  if(front){RR(g,cx-10,ty+3,20,15,3,cc);g.save();g.strokeStyle='rgba(27,36,51,.55)';g.lineWidth=1.2;for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(cx+i*6,ty+4);g.lineTo(cx+i*6,ty+17);g.stroke()}g.restore()}
+  RR(g,tx-6,ty-2,10,10,3,cc);if(!side)RR(g,tx+tw-4,ty-2,10,10,3,cc);RR(g,tx-1,ty+20,tw+2,8,2,cc);
+  if(!sit)for(let i=-1;i<=1;i++)RR(g,cx+i*11-5,98+bob,10,13,2,shade(cc,-0.15))}
+ else if(c==='mahou'){
+  RR(g,tx,ty,tw,28,10,o.shirt);if(!side){RR(g,tx-5,ty-1,10,10,5,W);RR(g,tx+tw-5,ty-1,10,10,5,W)}
+  if(front){bow2(g,cx,ty+7,W);E(g,cx,ty+7,3,3,cc)}else if(back)bow2(g,cx,ty+9,W);
+  RR(g,tx+1,ty+22,tw-2,5,2,W);if(o.skirt&&!sit){const b=118+bob;RR(g,cx-(side?18:21),b-4,side?34:42,5,2,W);for(let i=-2;i<=2;i++)E(g,cx+i*8,b+1,3,2.4,W)}}
+ else if(c==='gakuran'){
+  RR(g,tx,ty,tw,28,10,o.shirt);if(front){RR(g,cx-7,ty-2,14,6,2,cc);for(let i=0;i<4;i++)E(g,cx,ty+7+i*5,1.6,1.6,cc);RR(g,tx+2,ty+22,7,5,1,dk)}else RR(g,tx+4,ty-1,tw-8,5,2,cc)}
+ else if(c==='pahlawan'){
+  if(back){RR(g,tx-4,ty-2,tw+8,52,6,o.shirt);RR(g,tx-4,ty+46,tw+8,4,2,cc);E(g,cx,ty+16,7,7,cc)}
+  else{RR(g,tx,ty,tw,28,10,o.shirt);if(side)poly(g,[tx+tw-4,ty,tx+tw+10,ty+4,tx+tw+8,ty+46,tx+tw-4,ty+30],shade(o.shirt,-0.2));RR(g,tx-1,ty-1,tw+2,5,2,cc);
+   if(front){RR(g,tx-3,ty-1,6,26,3,shade(o.shirt,-0.2));RR(g,tx+tw-3,ty-1,6,26,3,shade(o.shirt,-0.2));poly(g,[cx+2,ty+4,cx-5,ty+14,cx,ty+14,cx-2,ty+23,cx+6,ty+11,cx+1,ty+11],cc)}}}
+};
+cosHead=function(g,o,view,cx,hy){
+ _cosHead(g,o,view,cx,hy);
+ const side=view==='side',back=view==='back',front=!side&&!back,c=o.cos,cc=o.cc||'#ffc233',a=o.acc;
+ if(c==='shinobi'||c==='shinobim'){RR(g,cx-31,hy-15,62,7,3,cc);if(front)RR(g,cx-9,hy-15,18,7,2,'#cfd8e3');if(back){g.fillStyle=cc;g.beginPath();g.moveTo(cx-2,hy-10);g.lineTo(cx-14,hy+14);g.lineTo(cx-6,hy+14);g.closePath();g.fill();g.stroke()}
+  if(c==='shinobim'&&!back)RR(g,side?cx-6:cx-27,hy+9,side?38:54,18,8,'#2b3a55')}
+ if(c==='hokage'){E(g,cx,hy-18,38,7,'#ececf2');poly(g,[cx-22,hy-20,cx,hy-56,cx+22,hy-20],'#f4f4f6');RR(g,cx-20,hy-27,40,6,2,cc)}
+ if(c==='bajak')strawHat(g,cx,hy,'#e63946');
+ if(c==='maid'){RR(g,cx-26,hy-17,52,7,3,'#ffffff');for(let i=-2;i<=2;i++)E(g,cx+i*10,hy-17,5,3.4,'#ffffff')}
+ if(c==='samurai'){poly(g,[cx-24,hy-18,cx-18,hy-42,cx+18,hy-42,cx+24,hy-18],shade(o.shirt,-0.1));RR(g,cx-25,hy-20,50,6,2,cc);for(const s of [-1,1])poly(g,[cx+s*4,hy-42,cx+s*17,hy-64,cx+s*2,hy-45],cc)}
+ if(c==='mahou'&&!side){bow2(g,cx-23,hy-14,o.shirt);bow2(g,cx+23,hy-14,o.shirt)}
+ if(c==='miko'&&!side){bow2(g,cx+20,hy-22,'#ffffff')}
+ if(a==='kitsune'){for(const s of (side?[1]:[-1,1])){const bx=side?cx+2:cx+s*16;poly(g,[bx-9,hy-24,bx+s*2,hy-54,bx+9,hy-26],'#ff8a2b');poly(g,[bx-4,hy-28,bx+s*1.5,hy-44,bx+4,hy-29],'#ffffff')}}
+ if(a==='topeng'){const mx=side?cx+4:cx+27;E(g,mx,hy-4,9,13,'#f4f4f6');g.save();g.strokeStyle='#e63946';g.lineWidth=2;g.beginPath();g.moveTo(mx-4,hy-8);g.lineTo(mx-1,hy-3);g.moveTo(mx+4,hy-8);g.lineTo(mx+1,hy-3);g.stroke();g.restore();poly(g,[mx-8,hy-12,mx-6,hy-24,mx-1,hy-14],'#f4f4f6')}
+ if(a==='tanduk'){for(const s of (side?[1]:[-1,1])){const bx=side?cx+4:cx+s*15;poly(g,[bx-6,hy-22,bx+s*4,hy-46,bx+6,hy-22],'#e63946');poly(g,[bx+s*1,hy-38,bx+s*4,hy-46,bx+s*5,hy-37],'#ffffff')}}
+ if(a==='halo'){g.save();g.strokeStyle='#ffd166';g.lineWidth=4;g.beginPath();g.ellipse(cx,hy-46,20,6,0,0,7);g.stroke();g.restore()}
+ if(a==='jerami'&&c!=='bajak')strawHat(g,cx,hy,'#2a9d8f');
+ if(a==='kanzashi'&&!back){const fx=side?cx+4:cx+22,fy=hy-14;g.save();g.strokeStyle='#d4af37';g.lineWidth=2;g.beginPath();g.moveTo(fx-14,fy+8);g.lineTo(fx,fy);g.stroke();g.restore();for(let i=0;i<5;i++){const t=i/5*Math.PI*2;E(g,fx+Math.cos(t)*5,fy+Math.sin(t)*5,4,4,'#ffb3c9')}E(g,fx,fy,3,3,'#ffd166')}
+};
+{const N=(n,p,set,sw)=>({c:'jepang',n,p,set,sw});const A=(n,p,acc,sw)=>({c:'aks',n,p,set:{acc},sw});
+FASH.push(
+ N('Kostum Naruto (ninja oranye)',450000,{cos:'shinobi',shirt:'#ff7b00',pants:'#ff7b00',skirt:0,batik:0,cc:'#2a5db0'}),
+ N('Kostum Sasuke (ninja biru tua)',450000,{cos:'shinobi',shirt:'#2d3a73',pants:'#e8e8ee',skirt:0,batik:0,cc:'#2b3a55'}),
+ N('Kostum Kakashi (ninja bermasker)',480000,{cos:'shinobim',shirt:'#3d5a80',pants:'#3d5a80',skirt:0,batik:0,cc:'#2b3a55'}),
+ N('Kostum Sakura (ninja merah muda)',450000,{cos:'shinobi',shirt:'#e63960',pants:'#2b2b33',skirt:1,batik:0,cc:'#ff7aa8'}),
+ N('Jubah awan merah (Akatsuki)',520000,{cos:'akatsuki',shirt:'#14141c',pants:'#14141c',skirt:0,batik:0,cc:'#e63946'}),
+ N('Jubah Hokage',550000,{cos:'hokage',shirt:'#f4f4f6',pants:'#f4f4f6',skirt:0,batik:0,cc:'#e63946'}),
+ N('Baju pendekar oranye',420000,{cos:'gi',shirt:'#ff8c00',pants:'#ff8c00',skirt:0,batik:0,cc:'#2a6ad4'}),
+ N('Kostum bajak laut topi jerami',430000,{cos:'bajak',shirt:'#e63946',pants:'#3a6ea5',skirt:0,batik:0,cc:'#ffd166'}),
+ N('Kostum maid kafe hitam',380000,{cos:'maid',shirt:'#1b1b22',pants:'#1b1b22',skirt:1,batik:0}),
+ N('Kostum maid kafe pink',380000,{cos:'maid',shirt:'#ff8fb3',pants:'#ff8fb3',skirt:1,batik:0}),
+ N('Kostum miko (gadis kuil)',400000,{cos:'miko',shirt:'#f4f6fa',pants:'#e63946',skirt:1,batik:0,cc:'#e63946'}),
+ N('Zirah samurai emas',600000,{cos:'samurai',shirt:'#3a3a4a',pants:'#3a3a4a',skirt:0,batik:0,cc:'#d4af37'}),
+ N('Zirah ronin merah',580000,{cos:'samurai',shirt:'#8c2f39',pants:'#3a3a4a',skirt:0,batik:0,cc:'#c9b037'}),
+ N('Gadis ajaib pink',420000,{cos:'mahou',shirt:'#ff7eb6',pants:'#ffffff',skirt:1,batik:0,cc:'#ffd166'}),
+ N('Gadis ajaib biru',420000,{cos:'mahou',shirt:'#6bb6ff',pants:'#ffffff',skirt:1,batik:0,cc:'#ffd166'}),
+ N('Seragam gakuran hitam',320000,{cos:'gakuran',shirt:'#1b1b22',pants:'#1b1b22',skirt:0,batik:0,cc:'#ffc233'}),
+ N('Seragam sailor biru',300000,{cos:'seragam',shirt:'#f4f6fa',pants:'#2b3a55',skirt:1,batik:0,cc:'#2a5db0'}),
+ N('Seragam sailor merah',300000,{cos:'seragam',shirt:'#f4f6fa',pants:'#8c2f39',skirt:1,batik:0,cc:'#e63946'}),
+ N('Jubah pahlawan merah',460000,{cos:'pahlawan',shirt:'#e63946',pants:'#1b2433',skirt:0,batik:0,cc:'#ffc233'}),
+ N('Jubah pahlawan biru',460000,{cos:'pahlawan',shirt:'#2a6ad4',pants:'#1b2433',skirt:0,batik:0,cc:'#ffffff'}),
+ N('Yukata sakura',320000,{cos:'yukata',shirt:'#ffb3c9',pants:'#ffb3c9',skirt:1,batik:0}),
+ N('Yukata hijau',320000,{cos:'yukata',shirt:'#6bbf8a',pants:'#6bbf8a',skirt:1,batik:0}),
+ N('Kimono ungu',380000,{cos:'yukata',shirt:'#7a4fb5',pants:'#7a4fb5',skirt:1,batik:0}),
+ N('Jubah penyihir hitam',340000,{cos:'penyihir',shirt:'#1b1b22',pants:'#1b1b22',skirt:1,batik:0}),
+ A('Bando telinga rubah',85000,'kitsune','#ff8a2b'),A('Topeng rubah',120000,'topeng','#f4f4f6'),A('Tanduk oni',100000,'tanduk','#e63946'),
+ A('Lingkaran malaikat',110000,'halo','#ffd166'),A('Topi jerami',95000,'jerami','#e8c872'),A('Jepit bunga kanzashi',80000,'kanzashi','#ffb3c9'));
+}
+
 
 /* ---------- pernak-pernik Jepang (perabot) ---------- */
 FCAT.jepang='Pernak-pernik Jepang';
@@ -2059,7 +2160,7 @@ function t5World(){B(232,0.04,10,0x4b5058,0,0.02,-228,{flat:true});for(let x=-11
   for(const x of [51.5,58.5]){B(0.6,5.6,0.6,0xe63946,x,2.8,-240.5);CIRC.push([x,-240.5,0.4])}B(9.4,0.5,0.9,0x1b1b22,55,5.7,-240.5);B(8.2,0.4,0.6,0xe63946,55,4.9,-240.5);
   for(const x of [47,63]){const l=new T.Mesh(new T.SphereGeometry(0.55,12,10),noOutline(toon({color:0xe63946,emissive:0xe63946,emissiveIntensity:0.5})));l.position.set(x,3.4,-244.6);scene.add(l)}
   for(const [x,z] of [[42,-238],[68,-238],[30,-250],[80,-250]]){B(0.5,2.6,0.5,0x6b4423,x,1.3,z);for(let i=0;i<4;i++){const s=new T.Mesh(ICO,mat(0xffb7d5));s.scale.setScalar(2.4-i*0.3);s.position.set(x+(i%2?0.8:-0.8),3+i*0.5,z+(i>1?0.6:-0.6));scene.add(s)}CIRC.push([x,z,0.5])}
-  addPlace('jepang','Toko Jepang',d,[44,-259,66,-245],'#b8323c',{open:[10,22],desc:'Kostum idol, kostum ala anime, dan pernak-pernik Jepang.'})}}
+  addPlace('jepang','Toko Jepang',d,[44,-259,66,-245],'#b8323c',{open:[10,22],desc:'Kostum idol, cosplay ala anime (ninja, samurai, maid, miko), aksesori, dan pernak-pernik Jepang.'})}}
 function kkTex(a,b){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');const gr=x.createLinearGradient(0,0,256,128);gr.addColorStop(0,'#e63946');gr.addColorStop(1,'#ff6b9d');x.fillStyle=gr;x.fillRect(0,0,256,128);
  x.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<14;i++){x.beginPath();x.arc((i*47)%256,(i*29)%128,6+i%4*3,0,7);x.fill()}x.fillStyle='#fff';x.textAlign='center';x.font='800 64px "Baloo 2",system-ui,sans-serif';x.fillText(a,128,72);x.font='700 20px "Baloo 2",system-ui,sans-serif';x.fillText(b,128,104);const t=new T.CanvasTexture(c);t.anisotropy=4;return t}
 
@@ -2080,7 +2181,7 @@ function t5Rooms(){let R;
  F(R,3.4,1.1,1.2,0x5a3825,4.5,3.4);staff(R,{hair:'bun',hc:'#1b1b22',shirt:'#e76f51',pants:'#e76f51',skirt:1,cos:'yukata',skin:SKIN[0]},4.5,2.4);
  {const sk=(x,z)=>{F(R,0.4,2.4,0.4,0x6b4423,x,z);for(let i=0;i<3;i++){const s=new T.Mesh(ICO,mat(0xffb7d5));s.scale.setScalar(1.6-i*0.2);s.position.set(R.ox+x+(i-1)*0.6,2.9+i*0.3,R.oz+z);R.g.add(s)}};sk(-8,-5.6);sk(8,-5.6)}
  spot(R,-5,0.2,'Rak kostum','Coba kostum di cermin',null,()=>openMirror('jepang',false,['jepang','aks']));spot(R,-7.6,2.6,'Cermin','Coba kostum',null,()=>openMirror('jepang',false,['jepang','aks']));
- spot(R,4.5,-4.4,'Pernak-pernik','Lihat pernak-pernik',null,()=>openFurn('jepang'));spot(R,4.5,4.8,'Kasir','Ngobrol',null,chat(['Kasir: "Irasshaimase! Selamat datang!"','Kasir: "Baju idol merah putih paling laris minggu ini, lho."','Kasir: "Sudah nonton show KK48? Teaternya di sebelah."']));
+ spot(R,4.5,-4.4,'Pernak-pernik','Lihat pernak-pernik',null,()=>openFurn('jepang'));spot(R,4.5,4.8,'Kasir','Ngobrol',null,chat(['Kasir: "Irasshaimase! Selamat datang!"','Kasir: "Baju idol merah putih paling laris minggu ini, lho."','Kasir: "Sudah nonton show KK48? Teaternya di sebelah."','Kasir: "Koleksi baru datang! Ada kostum ninja oranye, jubah awan merah, maid kafe, sampai zirah samurai."','Kasir: "Jangan lupa topeng rubah dan bando telinga rubahnya, cocok buat festival!"']));
  // Teater KK48
  R=mkRoom('teater',34,26,0x2b2238,0x3a2a4a,'Teater KK48',11);R.big=34;R.members=[];R.crowd=[];R.lights=[];
  F(R,26,1.4,8,0x1b1530,0,-8.6);const edge=new T.Mesh(box,noOutline(toon({color:0xff6b9d,emissive:0xff4fa3,emissiveIntensity:0.8})));edge.scale.set(26,0.12,0.12);edge.position.set(R.ox,1.42,R.oz-4.55);R.g.add(edge);R.edge=edge;
